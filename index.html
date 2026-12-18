@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surf report: Goleta to Rincon</title>
+<meta name="claude:search" content="A phone-friendly surf report for breaks along the Santa Barbara coast. It shows a rated pick of the day, swell, wind, tide and water temperature, a tide curve, each break's best window today and a week-ahead outlook grid. Similar to a surf forecast or surf check app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f7f6,#071c27);--panel:light-dark(#ffffff,#0d2b3a);--ink:light-dark(#0b2533,#e8f1f2);--mute:light-dark(#55707d,#93adb8);
+--sea:light-dark(#0e5f80,#5cc3e6);--deep:#0b3a53;--sand:light-dark(#e7d8b6,#3a3424);--line:light-dark(#d6e2e4,#1d4253);
+--flat:light-dark(#c9d3d7,#2a3d47);--poor:light-dark(#a9c6d4,#2f5d73);--fair:light-dark(#5aaed0,#2f8db3);--good:light-dark(#1f9d8a,#25b39c);--great:#ff6f47}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.scroll{overflow-x:auto}
+header{background:var(--deep);color:#eef7f8;padding:22px 16px 18px}
+header .wrap,main{max-width:1000px;margin:0 auto}
+.kicker{font-size:14px;color:#a9d3e0;margin:0 0 6px}
+h1{font-size:clamp(32px,8vw,48px)}
+#pickline{margin:8px 0 0;font-size:17px;color:#d4ecf1}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:18px}
+.fig{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px}
+.fig b{display:block;font-size:13px;font-weight:500;color:#a9d3e0}
+.fig .num{font-size:28px}
+.fig small{display:block;font-size:13px;color:#c8e1e8}
+main{padding:0 16px 40px}
+section{margin-top:26px}
+h2{font-size:26px;margin-bottom:10px}
+.note{font-size:13px;color:var(--mute)}
+#tide{background:var(--panel);border-radius:14px;padding:10px 6px 4px;border:1px solid var(--line)}
+#tidesvg{width:100%;height:170px;display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h3{margin:0;font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.card .area{font-size:13px;color:var(--mute)}
+.chip{font:600 13px/1 Barlow,sans-serif;padding:6px 10px;border-radius:99px;white-space:nowrap;color:#06202c}
+.r0{background:var(--flat)}.r1{background:var(--poor)}.r2{background:var(--fair)}.r3{background:var(--good)}.r4{background:var(--great)}
+.r2,.r3,.r4{color:#fff}
+.size{font:700 34px/1 "Barlow Condensed",sans-serif;margin:10px 0 2px}
+.size span{font-size:16px;font-weight:600;color:var(--mute)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:14px;margin:8px 0}
+.facts i{font-style:normal;color:var(--mute)}
+.best{font-size:15px;font-weight:600;margin:8px 0 6px}
+.strip{display:flex;gap:2px;height:26px;align-items:flex-end}
+.strip div{flex:1;border-radius:2px}
+.strip+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+table{border-collapse:separate;border-spacing:3px;font-size:13px}
+th{font-weight:600;color:var(--mute);text-align:center;padding:2px 4px}
+th.b{text-align:left;color:var(--ink);white-space:nowrap;padding-right:8px}
+td.c{width:52px;min-width:52px;height:40px;text-align:center;border-radius:6px;font:700 15px/1 "Barlow Condensed",sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+#status{padding:14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);margin-top:20px}
+#status:empty{display:none}
+footer{font-size:13px;color:var(--mute);margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+footer a{color:var(--sea)}
+@media(max-width:600px){.fig .num{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="kicker" id="kicker">Goleta, Isla Vista, Santa Barbara and Rincon</p>
+<h1 id="pick">Loading today's surf…</h1>
+<p id="pickline"></p>
+<div class="figs" id="figs"></div>
+</div></header>
+<main>
+<div id="status"></div>
+<section><h2>Tide today</h2><div id="tide"><svg id="tidesvg" role="img" aria-label="Tide curve for today"></svg></div><p class="note" id="tidenote"></p></section>
+<section><h2>Breaks right now</h2><div class="cards" id="cards"></div>
+<p class="note">Bars show each daylight hour's rating today. Sizes are estimated wave faces from the offshore swell model, adjusted for how exposed each break is to the swell direction.</p></section>
+<section><h2>Week ahead</h2><div class="scroll"><table id="outlook"></table></div>
+<div class="legend" id="legend"></div>
+<p class="note">Each cell is the best daylight rating that day, with the estimated size in feet.</p></section>
+<footer>
+<p id="updated"></p>
+<p><button id="refresh" type="button">Refresh</button></p>
+<p>Swell, wind and water temperature from <a href="https://open-meteo.com/">Open-Meteo</a>. Tides from <a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=9411340">NOAA station 9411340, Santa Barbara</a>. Ratings are a simple estimate; the model does not fully capture the Channel Islands' swell shadow, so treat sizes as a guide.</p>
+</footer>
+</main>
+<script>
+{
+const TZ='America/Los_Angeles';
+const BREAKS=[
+ {id:'elcap',name:'El Capitan',area:'Gaviota coast',lat:34.440,lon:-120.020,face:200,win:[250,295],k:.85,tide:'mid',size:[3,8]},
+ {id:'sands',name:'Sands',area:'Devereux, Isla Vista',lat:34.392,lon:-119.880,face:195,win:[180,290],k:.75,tide:'mid',size:[2,5]},
+ {id:'campus',name:'Campus Point',area:'UCSB',lat:34.390,lon:-119.842,face:165,win:[175,285],k:.7,tide:'low',size:[2,6]},
+ {id:'leadbetter',name:'Leadbetter',area:'Santa Barbara',lat:34.385,lon:-119.700,face:170,win:[235,290],k:.75,tide:'low',size:[2,6]},
+ {id:'hammonds',name:"Hammond's",area:'Montecito',lat:34.402,lon:-119.635,face:180,win:[180,285],k:.7,tide:'mid',size:[2,5]},
+ {id:'rincon',name:'Rincon',area:'Carpinteria',lat:34.360,lon:-119.490,face:215,win:[245,295],k:.9,tide:'mid',size:[3,8]}
+];
+const TIDEPREF={low:[0.3,2.5],mid:[1.5,4],high:[3,5.8]};
+const LABELS=['Flat','Poor','Fair','Good','Great'];
+const DIRS=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const compass=d=>d==null?'–':DIRS[Math.round(((d%360)+360)%360/22.5)%16];
+const angDiff=(a,b)=>{const d=Math.abs(((a-b)%360+360)%360);return d>180?360-d:d};
+/* All times are handled as Santa Barbara wall-clock, stored as ms of a fake-UTC date. */
+const wall=s=>{const m=String(s).match(/(\d+)-(\d+)-(\d+)[T ](\d+):(\d+)/);return Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5])};
+const nowWall=()=>{const p={};for(const x of new Intl.DateTimeFormat('en-US',{timeZone:TZ,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date()))p[x.type]=x.value;return Date.UTC(+p.year,p.month-1,+p.day,+p.hour,+p.minute)};
+const dayKey=w=>new Date(w).toISOString().slice(0,10);
+const hhmm=w=>{const d=new Date(w);let h=d.getUTCHours(),m=d.getUTCMinutes();const ap=h<12?'AM':'PM';h=h%12||12;return m?`${h}:${String(m).padStart(2,'0')} ${ap}`:`${h} ${ap}`};
+const hr=w=>{const h=new Date(w).getUTCHours();return `${h%12||12} ${h<12?'AM':'PM'}`};
+const dayName=w=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(w).getUTCDay()];
+const ymd=w=>dayKey(w).replace(/-/g,'');
+
+async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status+' from '+new URL(u).host);return r.json()}
+async function load(){
+ if(window.SURF_DATA)return window.SURF_DATA;
+ const lat=BREAKS.map(b=>b.lat).join(','),lon=BREAKS.map(b=>b.lon).join(',');
+ const start=nowWall()-864e5;
+ const co='https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=9411340&datum=MLLW&units=english&time_zone=lst_ldt&format=json&application=surf_dashboard';
+ const [marine,weather,tideHL,tideH,wt]=await Promise.all([
+  getJSON(`https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lon}&hourly=swell_wave_height,swell_wave_period,swell_wave_direction,secondary_swell_wave_height,secondary_swell_wave_period,secondary_swell_wave_direction,wind_wave_height,sea_surface_temperature&timezone=${TZ}&forecast_days=7&past_days=1`),
+  getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=sunrise,sunset&wind_speed_unit=kn&timezone=${TZ}&forecast_days=7&past_days=1`),
+  getJSON(`${co}&product=predictions&interval=hilo&begin_date=${ymd(start)}&range=216`),
+  getJSON(`${co}&product=predictions&interval=h&begin_date=${ymd(start)}&range=216`),
+  getJSON(`${co}&product=water_temperature&date=latest`).catch(()=>null)
+ ]);
+ return {marine,weather,tideHL,tideH,wt,fetched:new Date().toISOString()};
+}
+
+function prep(D){
+ const M=[].concat(D.marine),W=[].concat(D.weather);
+ const tH=(D.tideH.predictions||[]).map(p=>({t:wall(p.t),v:+p.v}));
+ const tHL=(D.tideHL.predictions||[]).map(p=>({t:wall(p.t),v:+p.v,type:p.type}));
+ const tideAt=t=>{for(let i=1;i<tH.length;i++)if(tH[i].t>=t){const a=tH[i-1],b=tH[i];return a.v+(b.v-a.v)*(t-a.t)/(b.t-a.t)}return null};
+ const sun=(W[0].daily.time||[]).map((d,i)=>({day:d,rise:wall(W[0].daily.sunrise[i]),set:wall(W[0].daily.sunset[i])}));
+ const breaks=BREAKS.map((b,bi)=>{
+  const m=M[bi].hourly,w=W[bi].hourly,wi=new Map(w.time.map((t,i)=>[t,i]));
+  const hours=m.time.map((t,i)=>{
+   const j=wi.get(t),T=wall(t);
+   const comp=(H,P,Dg)=>{if(H==null||P==null||Dg==null)return 0;const out=Dg<b.win[0]?b.win[0]-Dg:Dg>b.win[1]?Dg-b.win[1]:0;const ex=clamp(1-out/30,0,1);return H*3.281*b.k*ex*clamp(P/12,.4,1.4)};
+   const s1=comp(m.swell_wave_height[i],m.swell_wave_period[i],m.swell_wave_direction[i]);
+   const s2=comp(m.secondary_swell_wave_height?.[i],m.secondary_swell_wave_period?.[i],m.secondary_swell_wave_direction?.[i]);
+   const ww=(m.wind_wave_height?.[i]||0)*3.281*.35;
+   const surf=Math.sqrt(s1*s1+s2*s2+ww*ww);
+   const ws=j==null?null:w.wind_speed_10m[j],wd=j==null?null:w.wind_direction_10m[j],gu=j==null?null:w.wind_gusts_10m[j];
+   const tide=tideAt(T);
+   const r=rate(b,surf,ws,wd,tide);
+   return {T,t,surf,ws,wd,gu,tide,score:r.score,wkind:r.wkind,sw:{h:m.swell_wave_height[i],p:m.swell_wave_period[i],d:m.swell_wave_direction[i]},sst:m.sea_surface_temperature?.[i]};
+  });
+  return {...b,hours};
+ });
+ return {breaks,sun,tH,tHL,wt:D.wt,fetched:D.fetched};
+}
+function rate(b,surf,ws,wd,tide){
+ const [lo,hi]=b.size;
+ const size=surf<1?0:surf<lo?.3+.7*(surf-1)/Math.max(lo-1,.5):surf<=hi?1:Math.max(.5,1-(surf-hi)/hi);
+ let wind=.6,wkind='–';
+ if(ws!=null&&wd!=null){const d=angDiff(wd,(b.face+180)%360);
+  wkind=ws<4?'calm':d<=60?'offshore':d<=110?'cross':'onshore';
+  wind=ws<4?1:d<=60?(ws>25?.7:1):d<=110?(ws<8?.8:ws<14?.5:.25):(ws<7?.6:ws<12?.3:.1)}
+ let tdS=.8;if(tide!=null){const [a,c]=TIDEPREF[b.tide];const off=tide<a?a-tide:tide>c?tide-c:0;tdS=clamp(1-off/1.5,.4,1)}
+ return {score:5*size*(.35+.65*wind)*(.75+.25*tdS),wkind};
+}
+const band=s=>s<.75?0:s<1.75?1:s<2.75?2:s<3.75?3:4;
+const range=s=>{if(s<1)return 'Flat';const a=Math.max(1,Math.round(s*.8)),c=Math.max(a+1,Math.round(s*1.2));return `${a}–${c}`};
+function bestWindow(hs){
+ if(!hs.length)return null;let bi=0;hs.forEach((h,i)=>{if(h.score>hs[bi].score)bi=i});
+ const top=hs[bi].score;if(top<.75)return null;
+ let a=bi,c=bi;while(a>0&&hs[a-1].score>=top-.5)a--;while(c<hs.length-1&&hs[c+1].score>=top-.5)c++;
+ return {from:hs[a].T,to:hs[c].T+36e5,peak:hs[bi]};
+}
+function daylight(b,sun,day,from){const s=sun.find(x=>x.day===day);if(!s)return[];return b.hours.filter(h=>h.T>=s.rise-18e5&&h.T<=s.set&&h.T>=(from||0)-36e5)}
+
+function render(P){
+ const now=nowWall(),today=dayKey(now);
+ const sunToday=P.sun.find(s=>s.day===today)||P.sun[0];
+ const afterDark=now>sunToday.set;
+ const focusDay=afterDark?dayKey(now+864e5):today;
+ const cur=b=>{let h=b.hours[0];for(const x of b.hours)if(x.T<=now)h=x;return h};
+ const per=P.breaks.map(b=>{const dh=daylight(b,P.sun,focusDay,focusDay===today?now:0);return {b,now:cur(b),dh,win:bestWindow(dh)}});
+ const ranked=per.filter(p=>p.win).sort((x,y)=>y.win.peak.score-x.win.peak.score);
+ const when=focusDay===today?'today':'tomorrow';
+ if(ranked.length){const p=ranked[0],w=p.win;
+  $('pick').textContent=`${p.b.name} is the pick ${when}`;
+  $('pickline').textContent=`${LABELS[band(w.peak.score)]} from ${hr(w.from)} to ${hr(w.to)}, about ${range(w.peak.surf)} ft with ${w.peak.wkind} wind at ${Math.round(w.peak.ws)} kt.`;
+ }else{$('pick').textContent=`Mostly flat ${when}`;$('pickline').textContent='No break rates better than poor in daylight. Check the week ahead below.'}
+ const ref=per.find(p=>p.b.id==='leadbetter').now, g=per.find(p=>p.b.id==='campus').now;
+ const nextHL=P.tHL.filter(x=>x.t>now).slice(0,2);
+ const tideNow=g.tide, rising=nextHL[0]?.type==='H';
+ const wtF=P.wt?.data?.[0]?.v?Math.round(+P.wt.data[0].v):g.sst!=null?Math.round(g.sst*9/5+32):null;
+ const figs=[
+  ['Swell offshore',ref.sw.h!=null?`${(ref.sw.h*3.281).toFixed(1)} ft`:'–',ref.sw.p!=null?`${Math.round(ref.sw.p)} s from ${compass(ref.sw.d)} ${Math.round(ref.sw.d)}°`:''],
+  ['Wind, Goleta',g.ws!=null?`${Math.round(g.ws)} kt`:'–',g.wd!=null?`from ${compass(g.wd)}, gusts ${Math.round(g.gu)} kt`:''],
+  ['Tide',tideNow!=null?`${tideNow.toFixed(1)} ft`:'–',nextHL[0]?`${rising?'rising':'falling'}, ${nextHL[0].type==='H'?'high':'low'} ${nextHL[0].v.toFixed(1)} ft at ${hhmm(nextHL[0].t)}`:''],
+  ['Water',wtF!=null?`${wtF}°F`:'–',P.wt?.data?.[0]?'Santa Barbara harbor':'model estimate'],
+  ['Sun',hhmm(sunToday.rise),`sets ${hhmm(sunToday.set)}`]
+ ];
+ $('figs').innerHTML=figs.map(f=>`<div class="fig"><b>${esc(f[0])}</b><span class="num">${esc(f[1])}</span><small>${esc(f[2])}</small></div>`).join('');
+ drawTide(P,focusDay,now);
+ $('cards').innerHTML=per.map(p=>{const n=p.now,bd=band(n.score),w=p.win;
+  return `<article class="card"><div class="top"><div><h3>${esc(p.b.name)}</h3><div class="area">${esc(p.b.area)}</div></div><span class="chip r${bd}">${LABELS[bd]} now</span></div>
+  <div class="size">${esc(range(n.surf))}${n.surf>=1?' <span>ft</span>':''}</div>
+  <div class="facts"><div><i>Wind</i> ${n.ws!=null?Math.round(n.ws)+' kt '+esc(n.wkind):'–'}</div><div><i>Swell</i> ${esc(compass(n.sw.d))} ${n.sw.p!=null?Math.round(n.sw.p)+' s':''}</div><div><i>Likes</i> ${esc(p.b.tide)} tide</div><div><i>Tide now</i> ${n.tide!=null?n.tide.toFixed(1)+' ft':'–'}</div></div>
+  <div class="best">${w?`Best ${when} ${esc(hr(w.from))}–${esc(hr(w.to))}: ${LABELS[band(w.peak.score)].toLowerCase()}, ${esc(range(w.peak.surf))} ft`:`Nothing worth it ${when}`}</div>
+  <div class="strip" aria-hidden="true">${p.dh.map(h=>`<div class="r${band(h.score)}" style="height:${20+16*Math.min(h.score,5)}%"></div>`).join('')}</div>
+  <div class="ticks"><span>${p.dh[0]?esc(hr(p.dh[0].T)):''}</span><span>${p.dh.length?esc(hr(p.dh[p.dh.length-1].T)):''}</span></div></article>`}).join('');
+ const days=P.sun.map(s=>s.day).filter(d=>d>=today).slice(0,7);
+ $('outlook').innerHTML=`<thead><tr><th class="b"></th>${days.map((d,i)=>`<th>${i?dayName(wall(d+'T00:00')):'Today'}</th>`).join('')}</tr></thead><tbody>${P.breaks.map(b=>`<tr><th class="b" scope="row">${esc(b.name)}</th>${days.map(d=>{const w=bestWindow(daylight(b,P.sun,d));const pk=w?w.peak:daylight(b,P.sun,d).reduce((a,h)=>!a||h.surf>a.surf?h:a,null);const s=pk?pk.score:0;return `<td class="c r${band(s)}" title="${esc(LABELS[band(s)])}">${pk&&pk.surf>=1?Math.round(pk.surf):'·'}</td>`}).join('')}</tr>`).join('')}</tbody>`;
+ $('legend').innerHTML=LABELS.map((l,i)=>`<span class="chip r${i}">${l}</span>`).join('');
+ $('updated').textContent=`Data loaded ${new Date(P.fetched).toLocaleString('en-US',{timeZone:TZ,weekday:'short',hour:'numeric',minute:'2-digit'})} Santa Barbara time.`;
+}
+function drawTide(P,day,now){
+ const svg=$('tidesvg'),W=svg.clientWidth||340,H=170,pl=30,pr=8,pt=18,pb=22;
+ const t0=wall(day+'T00:00'),t1=t0+864e5;
+ const pts=P.tH.filter(p=>p.t>=t0&&p.t<=t1);if(pts.length<2){svg.innerHTML='';return}
+ const vs=pts.map(p=>p.v),lo=Math.floor(Math.min(...vs,0)),hi=Math.ceil(Math.max(...vs));
+ const x=t=>pl+(W-pl-pr)*(t-t0)/864e5,y=v=>pt+(H-pt-pb)*(1-(v-lo)/(hi-lo||1));
+ const s=P.sun.find(q=>q.day===day);
+ let g='';
+ if(s)g+=`<rect x="${x(s.rise)}" y="${pt}" width="${x(s.set)-x(s.rise)}" height="${H-pt-pb}" fill="var(--sand)" opacity=".55"/>`;
+ for(let v=lo;v<=hi;v+=2)g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${v}</text>`;
+ const d=pts.map((p,i)=>`${i?'L':'M'}${x(p.t).toFixed(1)},${y(p.v).toFixed(1)}`).join('');
+ g+=`<path d="${d} L${x(pts[pts.length-1].t)},${y(lo)} L${x(pts[0].t)},${y(lo)}Z" fill="var(--sea)" opacity=".18"/><path d="${d}" fill="none" stroke="var(--sea)" stroke-width="2.5"/>`;
+ for(const h of[6,12,18])g+=`<text x="${x(t0+h*36e5)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--mute)">${h===12?'noon':hr(t0+h*36e5)}</text>`;
+ for(const e of P.tHL.filter(p=>p.t>=t0&&p.t<=t1)){const ex=clamp(x(e.t),pl+24,W-pr-24),ey=y(e.v);g+=`<circle cx="${x(e.t)}" cy="${ey}" r="3.5" fill="var(--sea)"/><text x="${ex}" y="${e.type==='H'?ey-7:ey+15}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">${e.v.toFixed(1)}′ ${hhmm(e.t)}</text>`}
+ if(now>=t0&&now<=t1)g+=`<line x1="${x(now)}" x2="${x(now)}" y1="${pt}" y2="${H-pb}" stroke="var(--great)" stroke-width="2"/><text x="${clamp(x(now),pl+14,W-pr-14)}" y="${pt-5}" text-anchor="middle" font-size="11" fill="var(--great)" font-weight="600">now</text>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+ $('tidenote').textContent=`Heights in feet above mean lower low water. The shaded band is daylight${day===dayKey(now)?'':' tomorrow'}.`;
+}
+let P=null;
+async function go(){
+ $('status').textContent=P?'':'Loading live data…';
+ try{P=prep(await load());$('status').textContent='';render(P)}
+ catch(e){console.error(e);$('status').textContent=`Couldn't load live data (${e.message}). Check your connection and press Refresh.`;if(!P)$('pick').textContent='Surf report'}
+}
+$('refresh').addEventListener('click',go);
+new ResizeObserver(()=>P&&drawTide(P,dayKey(nowWall()>((P.sun.find(s=>s.day===dayKey(nowWall()))||{}).set||Infinity)?nowWall()+864e5:nowWall()),nowWall())).observe($('tidesvg'));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&P&&Date.now()-Date.parse(P.fetched)>30*6e4)go()});
+go();
+}
+</script>
+</body>
+</html>
